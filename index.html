@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Labirintus</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+</head>
+<body>
+    <div id="game-container">
+
+        <div id="main-menu" class="game-overlay active">
+            <h1 class="overlay-title">A Labirintus</h1>
+            <p id="win-message" class="hidden">Gratulálok, kijutottál a labirintusból! <br> Az MI: 'Nem mondtam, hogy lehetetlen. Csak nehéz.' </p>
+            <div class="menu-options">
+                <button id="new-game-btn" class="game-option">Új játék</button>
+                <button id="continue-game-btn" class="game-option" disabled>Előző folytatása</button>
+                <button id="exit-game-btn" class="game-option">Kilépés</button>
+            </div>
+        </div>
+
+        <div id="game-interface" class="hidden">
+            <div id="header">
+                <h1 id="game-title">A Labirintus</h1>
+                <div id="progress-bar-container">
+                    <div id="progress-bar-fill"></div>
+                </div>
+            </div>
+
+            <div id="game-screen">
+                <div id="scene-image-container">
+                    <img id="scene-image" src="images/start-chamber.png" alt="Jelenlegi helyszín">
+                </div>
+
+                <div id="message-area">
+                    <p id="game-message">Üdvözöllek, utazó. A végzeted vár...</p>
+                    <div id="mi-avatar"></div>
+                </div>
+            </div>
+
+            <div id="interaction-panel">
+                <div id="options-container">
+                    <button class="game-option" data-action="examine-panel">Panel vizsgálata</button>
+                    <button class="game-option" data-action="look-around">Körbenézek</button>
+                </div>
+                <div id="input-area" style="display: none;">
+                    <input type="text" id="game-input" placeholder="Írd be a válaszod...">
+                    <button id="submit-input">Küldés</button>
+                </div>
+                <button id="next-button" style="display: none;">Tovább</button>
+            </div>
+
+            <div id="inventory" class="hidden">
+                <h2>Tárgyak</h2>
+                <ul id="inventory-list">
+                </ul>
+            </div>
+
+            <!--<div id="debug-panel">
+                <h3>Debug</h3>
+                <button id="toggle-inventory">Tárgylistát ki/be</button>
+                <button id="reset-game">Játék újraindítása</button>
+                <button id="skip-puzzle">Rejtvény átugrása</button>
+                <button id="add-keycard">Kulcskártya hozzáadása</button>
+                <button id="add-wire">Vezeték hozzáadása</button> 
+            </div>-->
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
